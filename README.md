@@ -1,8 +1,8 @@
-# GeoRange — project handoff
+# How Far? — project handoff
 
 **Two cities. One guess. How far?**
 
-GeoRange is a mobile-first browser game in which players estimate the shortest surface distance between two cities. The daily challenge contains five untimed rounds, awards up to 200 points per round, and gives every player the same city pairs from midnight to midnight in the `America/New_York` time zone. Practice games use fresh random routes and are labeled separately from the daily challenge.
+How Far? is a mobile-first browser game in which players estimate the shortest surface distance between two cities. The daily challenge contains five untimed rounds, awards up to 200 points per round, and gives every player the same city pairs from midnight to midnight in the `America/New_York` time zone. Practice games use fresh random routes and are labeled separately from the daily challenge.
 
 - Live game: <https://thinkinginspace.github.io/HowFar/>
 - Source repository: <https://github.com/ThinkingInSpace/HowFar>
@@ -48,7 +48,7 @@ Miles are selected initially; the player can choose kilometers, miles, or nautic
 The share text has this shape:
 
 ```text
-🌍 GeoRange — Sep 21, 2026
+🌍 How Far? — Sep 21, 2026
 Score: 842/1000
 🟩 +3.2%
 🟦 -14%
@@ -60,7 +60,7 @@ https://thinkinginspace.github.io/HowFar/
 
 Positive error means the guess was too long; negative error means it was too short. Exact guesses show `0%`.
 
-Practice shares begin `🌍 GeoRange — Practice` so they cannot be confused with a dated daily score. The daily route selection recipe and scoring rules are unchanged. As with the existing daily game, scores are calculated in the browser; this is friendly comparison rather than tamper-resistant competition.
+Practice shares begin `🌍 How Far? — Practice` so they cannot be confused with a dated daily score. The daily route selection recipe and scoring rules are unchanged. As with the existing daily game, scores are calculated in the browser; this is friendly comparison rather than tamper-resistant competition.
 
 ## Daily challenge design
 
@@ -172,12 +172,12 @@ Ask Codex to read this file, inspect `git status`, and run the test suite before
 Suggested opening prompt:
 
 ```text
-Read README.md and inspect the GeoRange repository before making changes. Preserve the mobile-first static architecture, the five-round untimed scoring rules, and deterministic daily challenges based on midnight America/New_York. Run the existing tests before and after your work, then report changed files, validation, and any effect on historical daily challenges.
+Read README.md and inspect the How Far? repository before making changes. Preserve the mobile-first static architecture, the five-round untimed scoring rules, and deterministic daily challenges based on midnight America/New_York. Run the existing tests before and after your work, then report changed files, validation, and any effect on historical daily challenges.
 ```
 
 ## Current handoff state
 
-The last published baseline before this handoff was commit `26a8bc8`, **Launch GeoRange beta with untimed mobile play and reliable globe**. The handoff adds deterministic daily challenges, dated share text with the live URL, and signed percentage errors in both the results interface and shared output. Run `git status` on the destination computer to determine whether those handoff changes have already been committed or still need a commit and push.
+The last published baseline before this handoff was commit `26a8bc8`, **Launch GeoRange beta with untimed mobile play and reliable globe**. The handoff adds deterministic daily challenges, dated share text with the live URL, and signed percentage errors in both the results interface and shared output. The GeoRange seed prefix in `questions.js` is intentionally retained so daily routes remain stable through the rename. Run `git status` on the destination computer to determine whether those handoff changes have already been committed or still need a commit and push.
 
 ## Public deployment build (October 2026)
 

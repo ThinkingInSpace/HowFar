@@ -37,7 +37,7 @@ test('share output uses the actual five-round score', () => {
     assert.equal(game.score, 900);
     assert.match(shareText(game), /Score: 900\/1000/);
     const shared = shareText(game);
-    assert.match(shared, /GeoRange — Sep 21, 2026/);
+    assert.match(shared, /How Far\? — Sep 21, 2026/);
     assert.match(shared, /🟩 0%\n🟩 0%\n🟨 -50%\n🟩 0%\n🟩 0%/);
     assert.match(shared, /https:\/\/thinkinginspace\.github\.io\/HowFar\/$/);
     assert.equal(scoreTier(185).className, 'tier-excellent');
@@ -50,6 +50,6 @@ test('practice share text is labeled separately from the daily challenge', () =>
         game.submit('1000', 'km');
         game.next();
     }
-    assert.match(shareText(game), /GeoRange — Practice/);
+    assert.match(shareText(game), /How Far\? — Practice/);
     assert.doesNotMatch(shareText(game), /Daily challenge|Sep \d/);
 });

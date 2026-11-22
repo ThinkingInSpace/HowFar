@@ -2,11 +2,11 @@
 
 ## Confirmed identity
 
-**Name: GeoRange**
+**Name: How Far?**
 
 **Tagline: Two cities. One guess. How far?**
 
-Selected by the project owner after the naming check-in. Use this spelling and tagline consistently in the game, browser title, and share text.
+Selected by the project owner after beta testing. Use this spelling consistently in the game, browser title, and share text. The tagline remains “Two cities. One guess. How far?”
 
 ## Visual direction
 
@@ -39,7 +39,7 @@ Curated difficulty tiers should follow a city-name and route-distribution review
 
 ## Check-in decisions
 
-1. Review the GeoRange visual prototype across all four screens.
+1. Review the How Far? visual prototype across all four screens.
 2. Confirm the five-round untimed game and scoring.
 3. With those agreed, move to the visual prototype before implementing the full redesign.
 

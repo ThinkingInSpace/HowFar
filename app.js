@@ -1,8 +1,8 @@
-import { createResearch } from './research.js?v=live9';
-import { Game, ROUND_COUNT, UNIT_FACTORS } from './game.js?v=live9';
-import { challengeDateKey, fetchCityPairs } from './questions.js?v=live9';
-import { GlobeView } from './globe.js?v=live9';
-import { describeResult, formatChallengeDate, scoreTier, shareText } from './results.js?v=live9';
+import { createResearch } from './research.js?v=live10';
+import { Game, ROUND_COUNT, UNIT_FACTORS } from './game.js?v=live10';
+import { challengeDateKey, fetchCityPairs } from './questions.js?v=live10';
+import { GlobeView } from './globe.js?v=live10';
+import { describeResult, formatChallengeDate, scoreTier, shareText } from './results.js?v=live10';
 
 const $ = id => document.getElementById(id);
 const game = new Game();
@@ -150,8 +150,8 @@ function showResults() {
     $('score-grid').replaceChildren();
     $('score-grid').setAttribute('aria-label', 'Points and percentage error in each round');
     $('results-date').textContent = game.mode === 'daily'
-        ? `GEORANGE / DAILY / ${formatChallengeDate(game.challengeDate).toUpperCase()}`
-        : 'GEORANGE / PRACTICE';
+        ? `HOW FAR? / DAILY / ${formatChallengeDate(game.challengeDate).toUpperCase()}`
+        : 'HOW FAR? / PRACTICE';
     $('results-subcopy').textContent = game.mode === 'daily'
         ? 'Compare today’s score with friends, or keep exploring in practice.'
         : 'Practice complete. Try fresh routes or take on today’s challenge.';

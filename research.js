@@ -1,4 +1,4 @@
-import { UNIT_FACTORS } from './game.js?v=live9';
+import { UNIT_FACTORS } from './game.js?v=live10';
 
 export const ENDPOINT = 'https://georange-research.anrhodes.workers.dev/collect';
 export const ORIGINS = ['https://thinkinginspace.github.io', 'https://tools.thinkinginspace.net'];

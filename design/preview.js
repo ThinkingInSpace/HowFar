@@ -59,7 +59,7 @@ $('help-button').addEventListener('click', () => $('help').showModal());
 $('help').querySelector('.close').addEventListener('click', () => $('help').close());
 $('help-done').addEventListener('click', () => $('help').close());
 $('share').addEventListener('click', async () => {
-    const text = 'GeoRange — Sample game\nTwo cities. One guess. How far?\n842 / 1,000\n180 · 152 · 200 · 128 · 182';
+    const text = 'How Far? — Sample game\nTwo cities. One guess. How far?\n842 / 1,000\n180 · 152 · 200 · 128 · 182';
     try {
         await navigator.clipboard.writeText(text);
         $('share-status').textContent = 'Sample score copied. The world is better with a little competition.';

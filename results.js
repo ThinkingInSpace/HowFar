@@ -1,4 +1,4 @@
-import { MAX_POINTS, ROUND_COUNT, UNIT_FACTORS } from './game.js?v=live9';
+import { MAX_POINTS, ROUND_COUNT, UNIT_FACTORS } from './game.js?v=live10';
 
 export const GAME_URL = 'https://thinkinginspace.github.io/HowFar/';
 
@@ -45,5 +45,5 @@ export function shareText(game, url = GAME_URL) {
         return `${scoreTier(result.points).emoji} ${detail.errorLabel}`;
     }).join('\n');
     const label = game.mode === 'practice' ? 'Practice' : formatChallengeDate(game.challengeDate);
-    return `🌍 GeoRange — ${label}\nScore: ${game.score}/${ROUND_COUNT * MAX_POINTS}\n${rounds}\n${url}`;
+    return `🌍 How Far? — ${label}\nScore: ${game.score}/${ROUND_COUNT * MAX_POINTS}\n${rounds}\n${url}`;
 }
