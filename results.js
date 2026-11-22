@@ -1,6 +1,6 @@
 import { MAX_POINTS, ROUND_COUNT, UNIT_FACTORS } from './game.js?v=live10';
 
-export const GAME_URL = 'https://thinkinginspace.github.io/HowFar/';
+export const GAME_URL = 'https://tools.thinkinginspace.net/HowFar/';
 
 export function scoreTier(points) {
     if (points >= 185) return { className: 'tier-excellent', color: '#80bd66', emoji: '🟩', heading: 'Beautifully close.' };

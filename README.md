@@ -4,7 +4,7 @@
 
 How Far? is a mobile-first browser game in which players estimate the shortest surface distance between two cities. The daily challenge contains five untimed rounds, awards up to 200 points per round, and gives every player the same city pairs from midnight to midnight in the `America/New_York` time zone. Practice games use fresh random routes and are labeled separately from the daily challenge.
 
-- Live game: <https://thinkinginspace.github.io/HowFar/>
+- Live game: <https://tools.thinkinginspace.net/HowFar/>
 - Source repository: <https://github.com/ThinkingInSpace/HowFar>
 - Primary branch: `main`
 - Runtime: static HTML, CSS, and JavaScript, with a separate Cloudflare aggregate research collector
@@ -55,7 +55,7 @@ Score: 842/1000
 🟨 +35%
 🟩 0%
 🟧 -72%
-https://thinkinginspace.github.io/HowFar/
+https://tools.thinkinginspace.net/HowFar/
 ```
 
 Positive error means the guess was too long; negative error means it was too short. Exact guesses show `0%`.
