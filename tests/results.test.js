@@ -5,7 +5,7 @@ import { describeResult, formatChallengeDate, formatSignedError, shareText, scor
 
 test('reveal describes equivalent guesses correctly in every chosen unit', () => {
     for (const [unit, info] of Object.entries(UNIT_FACTORS)) {
-        const detail = describeResult({ distanceKm: 1000 }, { unit, guess: 900 * info.factor, points: 180 });
+        const detail = describeResult({ distanceKm: 1000 }, { unit, guess: 900 * info.factor, points: 181 });
         assert.match(detail.explanation, /10\.0% below/);
         assert.equal(detail.errorLabel, '-10%');
         assert.equal(detail.unit, info.label);
@@ -34,12 +34,12 @@ test('share output uses the actual five-round score', () => {
         game.submit(i === 2 ? '500' : '1000', 'km');
         game.next();
     }
-    assert.equal(game.score, 900);
-    assert.match(shareText(game), /Score: 900\/1000/);
+    assert.equal(game.score, 903);
+    assert.match(shareText(game), /Score: 903\/1000/);
     const shared = shareText(game);
     assert.match(shared, /How Far\? — Sep 21, 2026/);
     assert.match(shared, /🟩 0%\n🟩 0%\n🟨 -50%\n🟩 0%\n🟩 0%/);
-    assert.match(shared, /https:\/\/thinkinginspace\.github\.io\/HowFar\/$/);
+    assert.match(shared, /https:\/\/tools\.thinkinginspace\.net\/HowFar\/$/);
     assert.equal(scoreTier(185).className, 'tier-excellent');
     assert.equal(scoreTier(184).className, 'tier-great');
 });

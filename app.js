@@ -1,5 +1,5 @@
 import { createResearch } from './research.js?v=live10';
-import { Game, ROUND_COUNT, UNIT_FACTORS } from './game.js?v=live10';
+import { Game, ROUND_COUNT, UNIT_FACTORS } from './game.js?v=score250';
 import { challengeDateKey, fetchCityPairs } from './questions.js?v=live10';
 import { GlobeView } from './globe.js?v=live10';
 import { describeResult, formatChallengeDate, scoreTier, shareText } from './results.js?v=live10';

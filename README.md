@@ -60,7 +60,7 @@ https://tools.thinkinginspace.net/HowFar/
 
 Positive error means the guess was too long; negative error means it was too short. Exact guesses show `0%`.
 
-Practice shares begin `🌍 How Far? — Practice` so they cannot be confused with a dated daily score. The daily route selection recipe and scoring rules are unchanged. As with the existing daily game, scores are calculated in the browser; this is friendly comparison rather than tamper-resistant competition.
+Practice shares begin `🌍 How Far? — Practice` so they cannot be confused with a dated daily score. The daily route selection recipe is unchanged. As with the existing daily game, scores are calculated in the browser; this is friendly comparison rather than tamper-resistant competition.
 
 ## Daily challenge design
 
@@ -83,10 +83,10 @@ Distances are approximate shortest paths over a spherical Earth with radius 6,37
 Each round uses:
 
 ```text
-round(200 × max(0, 1 − |guess − actual| / actual))
+round(200 × max(0, 1 − |guess − actual| / √(actual² + 250²)))
 ```
 
-A perfect answer earns 200 points, a 10% error earns 180, a 50% error earns 100, and an error of 100% or more earns zero. Units are alternate displays of the same distance and must produce equivalent scores. There is no timer or speed bonus.
+All distances in this formula are in kilometers. A perfect answer earns 200 points. The 250 km soft floor gives short routes more leeway and has little effect on long routes. A 200 km miss on a 213 km route earns 78 points. The distance and percentage error shown to the player still use the real route distance. Units are alternate displays of the same distance and must produce equivalent scores. There is no timer or speed bonus.
 
 ## Architecture and important files
 
@@ -141,6 +141,8 @@ python3 placesdbf.py --output cities.generated.json
 The tool creates a new file and refuses to overwrite an existing one. Review generated content before replacing `cities.json`; changing that file changes the daily challenge sequence.
 
 ## Deployment
+
+**Queued for the next Thinking in Space tools-site rebuild:** sync the 250 km soft-floor scoring update from this repository into `HowFar/` in `ThinkingInSpace/simple-mapmaking-tools`. Run `node scripts/build.mjs` and copy only `dist/index.html`, `dist/app.js`, and `dist/game.js` into that directory, preserving other tools-site changes. Publish the three files together: the HTML and app import use the `score250` cache tag. Verify the updated scoring help on the live page and that a 200 km miss on a 213 km route earns 78 points. Record the deployment date so final scores can be interpreted across the change. Route-error calculations and research collection stay the same.
 
 GitHub Pages publishes the repository's `main` branch from the repository root. A normal release is:
 

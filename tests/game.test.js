@@ -7,8 +7,15 @@ import { challengeDateKey, normalizeCities, seededRandom, selectCityPairs, selec
 const rounds = Array.from({ length: 5 }, () => ({ distanceKm: 1000 }));
 
 test('score is symmetric, bounded, and rejects invalid distances', () => {
-    for (const [guess, score] of [[1000, 200], [900, 180], [1100, 180], [500, 100], [1500, 100], [0, 0], [5000, 0]]) assert.equal(calculatePoints(guess, 1000), score);
+    for (const [guess, score] of [[1000, 200], [900, 181], [1100, 181], [500, 103], [1500, 103], [0, 6], [5000, 0]]) assert.equal(calculatePoints(guess, 1000), score);
     for (const [a, b] of [[NaN, 100], [Infinity, 100], [10, 0], [10, NaN], [-1, 100]]) assert.throws(() => calculatePoints(a, b));
+});
+test('soft floor gives short routes more leeway while leaving a long-route example unchanged', () => {
+    assert.equal(calculatePoints(13, 213), 78);
+    assert.equal(calculatePoints(413, 213), 78);
+    assert.equal(calculatePoints(700, 500), 128);
+    assert.equal(calculatePoints(1200, 1000), 161);
+    assert.equal(calculatePoints(11500, 10000), 170);
 });
 test('input validation rejects blank, partial, negative and non-finite values', () => {
     for (const input of ['', ' ', '12oops', '-1', '0', 'Infinity', '1e999', '0x10', '0b100', '1,000']) assert.equal(parseGuess(input, 'km'), null);
@@ -19,7 +26,7 @@ test('input validation rejects blank, partial, negative and non-finite values', 
 });
 test('all units produce equivalent scores', () => {
     for (const [unit, { factor }] of Object.entries(UNIT_FACTORS)) {
-        assert.equal(calculatePoints(parseGuess(String(900 * factor), unit).km, 1000), 180);
+        assert.equal(calculatePoints(parseGuess(String(900 * factor), unit).km, 1000), 181);
     }
 });
 test('rounds have no deadline and score only one submitted guess', () => {

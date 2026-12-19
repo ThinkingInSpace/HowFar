@@ -1,6 +1,7 @@
 // Pure game rules, independent of the page and globe renderer.
 export const ROUND_COUNT = 5;
 export const MAX_POINTS = 200;
+const SHORT_ROUTE_SCALE_KM = 250;
 export const UNIT_FACTORS = Object.freeze({
     km: { factor: 1, label: 'km' },
     miles: { factor: 1 / 1.609344, label: 'mi' },
@@ -11,7 +12,8 @@ export function calculatePoints(guessKm, actualKm) {
     if (!Number.isFinite(guessKm) || guessKm < 0 || !Number.isFinite(actualKm) || actualKm <= 0) {
         throw new RangeError('Distances must be finite; actual distance must be positive.');
     }
-    return Math.max(0, Math.min(MAX_POINTS, Math.round(MAX_POINTS * (1 - Math.abs(guessKm - actualKm) / actualKm))));
+    const scoringDistanceKm = Math.hypot(actualKm, SHORT_ROUTE_SCALE_KM);
+    return Math.max(0, Math.min(MAX_POINTS, Math.round(MAX_POINTS * (1 - Math.abs(guessKm - actualKm) / scoringDistanceKm))));
 }
 
 export function parseGuess(value, unit) {

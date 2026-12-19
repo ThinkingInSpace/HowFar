@@ -29,8 +29,14 @@ const { chromium } = require('playwright');
             await page.locator('#start-btn').click();
             assert.equal(await page.locator('#unit').inputValue(), 'nm');
             await page.locator('#unit').selectOption('miles');
-            const rounds = await page.evaluate(async () => (await import('./questions.js?v=live9')).fetchCityPairs());
+            const rounds = await page.evaluate(async () => (await import('./questions.js?v=live10')).fetchCityPairs());
             const ratios = [1, .8, .6, .3, 3];
+            const expected = await page.evaluate(async ({rounds, ratios}) => {
+                const { calculatePoints } = await import('./game.js?v=score250');
+                const { scoreTier } = await import('./results.js?v=live10');
+                const points = rounds.map(({distanceKm}, i) => calculatePoints(distanceKm * ratios[i], distanceKm));
+                return { score: points.reduce((a,b) => a+b, 0), colors: points.map(value => scoreTier(value).color) };
+            }, {rounds, ratios});
             for (let i = 0; i < 5; i++) {
                 await page.locator('#distance').fill(String(rounds[i].distanceKm / 1.609344 * ratios[i]));
                 await page.locator('#submit-btn').click();
@@ -39,11 +45,11 @@ const { chromium } = require('playwright');
             }
             await page.locator('#summary-globe canvas').waitFor();
             assert.equal(await page.locator('#round-recap li').count(), 5);
-            assert.equal(await page.locator('#final-score').innerText(), '540');
+            assert.equal(await page.locator('#final-score').innerText(), expected.score.toLocaleString('en-US'));
             if (!fallback) {
                 const arcs = await page.evaluate(() => window.testGlobes[1].arcsData());
                 assert.equal(arcs.length, 5);
-                assert.deepEqual(arcs.map(a => a.color), ['#80bd66','#75a7ee','#e6cc60','#ed9b4b','#df685e']);
+                assert.deepEqual(arcs.map(a => a.color), expected.colors);
                 for (let i = 0; i < 5; i++) {
                     assert.equal(arcs[i].startLat, rounds[i].cityA.coordinates.lat);
                     assert.equal(arcs[i].endLng, rounds[i].cityB.coordinates.lon);
@@ -69,7 +75,7 @@ const { chromium } = require('playwright');
             if (['https://tools.thinkinginspace.net','https://thinkinginspace.github.io'].includes(new URL(base).origin)) {
                 assert.equal(collected.filter(e=>e.type==='start').length,1);
                 assert.equal(collected.filter(e=>e.type==='round').length,5);
-                assert.deepEqual(collected.find(e=>e.type==='complete'),{type:'complete',mode:'daily',score:540});
+                assert.deepEqual(collected.find(e=>e.type==='complete'),{type:'complete',mode:'daily',score:expected.score});
             } else assert.equal(collected.length,0);
             await page.locator('#research-toggle').click();
             assert.equal(await page.locator('#research-toggle').innerText(),'Include future games');
